@@ -9,6 +9,7 @@ import Footer from "../components/Footer";
 import Header from "../components/Header";
 
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
+import siteConfig from "../config/site";
 
 import appCss from "../styles.css?url";
 
@@ -31,8 +32,11 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 				content: "width=device-width, initial-scale=1",
 			},
 			{
-				// TODO: Update the site title
-				title: "My App",
+				title: siteConfig.meta.title,
+			},
+			{
+				name: "description",
+				content: siteConfig.meta.description,
 			},
 		],
 		links: [

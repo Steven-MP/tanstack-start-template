@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { RiGithubLine } from "@remixicon/react";
 import ThemeToggle from "./ThemeToggle";
+import siteConfig from "../config/site";
 
 export default function Header() {
 	return (
@@ -8,13 +9,12 @@ export default function Header() {
 			<nav className="page-wrap flex flex-wrap items-center gap-x-3 gap-y-2 py-3 sm:py-4">
 				{/* Logo — always far left */}
 				<h2 className="m-0 flex-shrink-0 text-base font-semibold tracking-tight">
-					{/* TODO: Update the site name */}
 					<Link
 						to="/"
 						className="inline-flex items-center gap-2 rounded-full border border-[var(--chip-line)] bg-[var(--chip-bg)] px-3 py-1.5 text-sm text-[var(--sea-ink)] no-underline shadow-[0_8px_24px_rgba(30,90,72,0.08)] sm:px-4 sm:py-2"
 					>
 						<span className="h-2 w-2 rounded-full bg-[linear-gradient(90deg,#56c6be,#7ed3bf)]" />
-						My App
+						{siteConfig.name}
 					</Link>
 				</h2>
 
@@ -38,9 +38,8 @@ export default function Header() {
 
 				{/* Actions — always far right */}
 				<div className="ml-auto flex items-center gap-1.5 sm:order-3 sm:ml-auto sm:gap-2">
-					{/* TODO: Update href to your GitHub repo, or remove */}
 					<a
-						href="https://github.com"
+						href={siteConfig.github}
 						target="_blank"
 						rel="noreferrer"
 						aria-label="View source on GitHub"

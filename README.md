@@ -1,231 +1,189 @@
-Welcome to your new TanStack Start app! 
+# TanStack Start — GitHub Pages Template
 
-# Getting Started
+A batteries-included template for building and deploying static sites to GitHub Pages. Built on TanStack Start with Bun, Tailwind CSS, shadcn/ui, and Remix Icons.
 
-To run this application:
+---
 
-```bash
-npm install
-npm run dev
-```
+## What's included
 
-# Building For Production
+- **TanStack Start** — full-stack React framework (pre-rendered to static HTML for GitHub Pages)
+- **TanStack Router** — type-safe file-based routing
+- **TanStack Query** — async state management, ready to use
+- **Tailwind CSS v4** — utility-first styling with dark mode support
+- **shadcn/ui** — pre-installed UI component primitives
+- **Remix Icons** — icon library via `@remixicon/react`
+- **Biome** — linting and formatting
+- **Bun** — package manager and test runner
+- **GitHub Actions** — automated build + deploy pipeline (tests must pass before deploy)
 
-To build this application for production:
+---
 
-```bash
-npm run build
-```
-
-## Testing
-
-This project uses [Vitest](https://vitest.dev/) for testing. You can run the tests with:
-
-```bash
-npm run test
-```
-
-## Styling
-
-This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
-
-### Removing Tailwind CSS
-
-If you prefer not to use Tailwind CSS:
-
-1. Remove the demo pages in `src/routes/demo/`
-2. Replace the Tailwind import in `src/styles.css` with your own styles
-3. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
-4. Uninstall the packages: `npm install @tailwindcss/vite tailwindcss -D`
-
-## Linting & Formatting
-
-This project uses [Biome](https://biomejs.dev/) for linting and formatting. The following scripts are available:
-
+## Quick start
 
 ```bash
-npm run lint
-npm run format
-npm run check
+# 1. Clone or use this template
+git clone https://github.com/your-username/your-repo.git
+cd your-repo
+
+# 2. Install dependencies
+bun install
+
+# 3. Start the dev server
+bun run dev
 ```
 
+The dev server starts at `http://localhost:3000`.
 
-## Shadcn
+---
 
-Add components using the latest version of [Shadcn](https://ui.shadcn.com/).
+## Customising your site
+
+Almost all content is in a single file — **`src/config/site.ts`**. Open it and update:
+
+| Field | What it controls |
+|---|---|
+| `name` | Site name in the navbar and browser tab |
+| `description` | Default meta description |
+| `author` | Footer copyright line |
+| `tagline` | Footer right-hand label |
+| `github` | GitHub icon link in the navbar |
+| `meta.title` / `meta.description` | `<head>` meta tags |
+| `hero.*` | Headline, subheading, kicker, and both CTA buttons |
+| `features.items` | Feature cards — title, description, and icon |
+| `cta.*` | Bottom call-to-action section |
+| `about.*` | About page copy |
+
+### Changing icons
+
+Icons use [Remix Icons](https://remixicons.com). Import any icon from `@remixicon/react` and drop it into the `features.items` array in `src/config/site.ts`:
+
+```ts
+import { RiLeafLine } from "@remixicon/react";
+
+items: [
+  { icon: RiLeafLine, title: "Sustainable", description: "..." },
+]
+```
+
+### Adding a route
+
+Create a file in `src/routes/` — TanStack Router picks it up automatically:
+
+```tsx
+// src/routes/contact.tsx
+import { createFileRoute } from "@tanstack/react-router";
+
+export const Route = createFileRoute("/contact")({ component: Contact });
+
+function Contact() {
+  return <main className="page-wrap px-4 py-12">...</main>;
+}
+```
+
+Then add it to the nav in `src/components/Header.tsx`.
+
+### Adding shadcn components
 
 ```bash
-pnpm dlx shadcn@latest add button
+bunx shadcn@latest add card
 ```
 
+---
 
-## T3Env
+## Available scripts
 
-- You can use T3Env to add type safety to your environment variables.
-- Add Environment variables to the `src/env.mjs` file.
-- Use the environment variables in your code.
+| Command | Description |
+|---|---|
+| `bun run dev` | Start dev server on port 3000 |
+| `bun run build` | Build static site to `.output/public/` |
+| `bun run preview` | Preview the production build locally |
+| `bun run test` | Run tests with Bun |
+| `bun run test:watch` | Run tests in watch mode |
+| `bun run lint` | Lint with Biome |
+| `bun run format` | Format with Biome |
+| `bun run check` | Lint + format check |
 
-### Usage
+---
+
+## Deploying to GitHub Pages
+
+### First-time setup
+
+1. Push your repo to GitHub.
+2. Go to **Settings → Pages → Source** and select **GitHub Actions**.
+3. Push a commit to `main` — the workflow runs automatically.
+
+The deploy pipeline is:
+
+```
+push to main → run tests → build static site → deploy to Pages
+```
+
+Deployment only proceeds if all tests pass.
+
+### Custom domain
+
+Add a `CNAME` file to the `public/` directory containing your domain:
+
+```
+yourdomain.com
+```
+
+Then configure your DNS and set the custom domain in **Settings → Pages**.
+
+### Subdirectory deployments
+
+If your site is served from `https://username.github.io/repo-name/` (not a custom domain or org root), the router's base path needs to match. Set it in `src/router.tsx`:
+
+```ts
+basepath: "/repo-name",
+```
+
+---
+
+## Environment variables
+
+Variables are validated at build time using [T3 Env](https://env.t3.gg/). Add new variables in `src/env.ts`:
+
+```ts
+client: {
+  VITE_APP_TITLE: z.string().optional(),
+}
+```
+
+Then use them anywhere:
 
 ```ts
 import { env } from "#/env";
-
 console.log(env.VITE_APP_TITLE);
 ```
 
+---
 
+## Agent skills
 
+This template ships with [Claude Code](https://claude.ai/code) skills pre-installed in `.agents/skills/`:
 
+| Skill | Purpose |
+|---|---|
+| `shadcn` | Guidance for adding and composing shadcn/ui components |
+| `tanstack-router-best-practices` | Type-safe routing patterns |
+| `tanstack-query-best-practices` | Data fetching and caching patterns |
+| `tanstack-start-best-practices` | Server functions, SSR, and deployment |
+| `tanstack-integration-best-practices` | Combining TanStack libraries |
+| `typescript-clean-code` | Code quality standards |
 
+---
 
-## Routing
+## Tech stack
 
-This project uses [TanStack Router](https://tanstack.com/router) with file-based routing. Routes are managed as files in `src/routes`.
-
-### Adding A Route
-
-To add a new route to your application just add a new file in the `./src/routes` directory.
-
-TanStack will automatically generate the content of the route file for you.
-
-Now that you have two routes you can use a `Link` component to navigate between them.
-
-### Adding Links
-
-To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
-
-```tsx
-import { Link } from "@tanstack/react-router";
-```
-
-Then anywhere in your JSX you can use it like so:
-
-```tsx
-<Link to="/about">About</Link>
-```
-
-This will create a link that will navigate to the `/about` route.
-
-More information on the `Link` component can be found in the [Link documentation](https://tanstack.com/router/v1/docs/framework/react/api/router/linkComponent).
-
-### Using A Layout
-
-In the File Based Routing setup the layout is located in `src/routes/__root.tsx`. Anything you add to the root route will appear in all the routes. The route content will appear in the JSX where you render `{children}` in the `shellComponent`.
-
-Here is an example layout that includes a header:
-
-```tsx
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
-
-export const Route = createRootRoute({
-  head: () => ({
-    meta: [
-      { charSet: 'utf-8' },
-      { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'My App' },
-    ],
-  }),
-  shellComponent: ({ children }) => (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <header>
-          <nav>
-            <Link to="/">Home</Link>
-            <Link to="/about">About</Link>
-          </nav>
-        </header>
-        {children}
-        <Scripts />
-      </body>
-    </html>
-  ),
-})
-```
-
-More information on layouts can be found in the [Layouts documentation](https://tanstack.com/router/latest/docs/framework/react/guide/routing-concepts#layouts).
-
-## Server Functions
-
-TanStack Start provides server functions that allow you to write server-side code that seamlessly integrates with your client components.
-
-```tsx
-import { createServerFn } from '@tanstack/react-start'
-
-const getServerTime = createServerFn({
-  method: 'GET',
-}).handler(async () => {
-  return new Date().toISOString()
-})
-
-// Use in a component
-function MyComponent() {
-  const [time, setTime] = useState('')
-  
-  useEffect(() => {
-    getServerTime().then(setTime)
-  }, [])
-  
-  return <div>Server time: {time}</div>
-}
-```
-
-## API Routes
-
-You can create API routes by using the `server` property in your route definitions:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-import { json } from '@tanstack/react-start'
-
-export const Route = createFileRoute('/api/hello')({
-  server: {
-    handlers: {
-      GET: () => json({ message: 'Hello, World!' }),
-    },
-  },
-})
-```
-
-## Data Fetching
-
-There are multiple ways to fetch data in your application. You can use TanStack Query to fetch data from a server. But you can also use the `loader` functionality built into TanStack Router to load the data for a route before it's rendered.
-
-For example:
-
-```tsx
-import { createFileRoute } from '@tanstack/react-router'
-
-export const Route = createFileRoute('/people')({
-  loader: async () => {
-    const response = await fetch('https://swapi.dev/api/people')
-    return response.json()
-  },
-  component: PeopleComponent,
-})
-
-function PeopleComponent() {
-  const data = Route.useLoaderData()
-  return (
-    <ul>
-      {data.results.map((person) => (
-        <li key={person.name}>{person.name}</li>
-      ))}
-    </ul>
-  )
-}
-```
-
-Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
-
-# Demo files
-
-Files prefixed with `demo` can be safely deleted. They are there to provide a starting point for you to play around with the features you've installed.
-
-# Learn More
-
-You can learn more about all of the offerings from TanStack in the [TanStack documentation](https://tanstack.com).
-
-For TanStack Start specific documentation, visit [TanStack Start](https://tanstack.com/start).
+| Tool | Version |
+|---|---|
+| React | 19 |
+| TanStack Start | latest |
+| TanStack Router | latest |
+| TanStack Query | latest |
+| Tailwind CSS | 4 |
+| Bun | latest |
+| TypeScript | 5 |
+| Biome | 2 |
